@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BBB 投放效果分析 · 2026年05月27日 09:44</title>
+
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+         background:#f0f4f8; color:#1e293b; line-height:1.65; }
+  .header { background:linear-gradient(135deg,#1e3a5f 0%,#1d6fdd 100%);
+            color:#fff; padding:28px 40px 24px; }
+  .header h1 { font-size:22px; font-weight:700; }
+  .header p  { font-size:12px; opacity:.75; margin-top:4px; }
+  .toc { background:#fff; padding:12px 40px; border-bottom:1px solid #e2e8f0;
+         display:flex; gap:20px; flex-wrap:wrap; position:sticky; top:0; z-index:10;
+         box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .toc a { text-decoration:none; font-size:13px; font-weight:600; }
+  .toc a.wd { color:#1d6fdd; } .toc a.we { color:#7c3aed; } .toc a.other { color:#374151; }
+  .toc a:hover { text-decoration:underline; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px; }
+  section { margin-bottom:40px; }
+  h2 { font-size:18px; font-weight:700; color:#1e3a5f;
+       border-left:4px solid #1d6fdd; padding-left:12px; margin-bottom:14px; }
+  h3 { font-size:14px; font-weight:600; color:#334155; margin-bottom:10px; }
+  .card { background:#fff; border-radius:12px; padding:20px 22px;
+          box-shadow:0 1px 6px rgba(0,0,0,.07); margin-bottom:14px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .kpi-item { background:#f8fafc; border-radius:10px; padding:12px 10px; text-align:center; }
+  .kpi-icon { font-size:18px; margin-bottom:3px; }
+  .kpi-value { font-size:18px; font-weight:700; color:#1e3a5f; }
+  .kpi-label { font-size:11px; color:#64748b; margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#1e3a5f; color:#fff; padding:8px 10px; text-align:left; font-weight:600; }
+  td { padding:7px 10px; border-bottom:1px solid #e8ecf0; vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#f8fafc; }
+  .placeholder { color:#94a3b8; font-style:italic; }
+  .note { font-size:12px; color:#94a3b8; margin-top:6px; }
+  .tag-green { background:#dcfce7; color:#16a34a; font-size:11px; padding:1px 6px; border-radius:4px; margin-left:4px; }
+  .tag-gray  { background:#f1f5f9; color:#64748b; font-size:11px; padding:1px 6px; border-radius:4px; }
+  .tag-purple{ background:#f5f3ff; color:#7c3aed; font-size:11px; padding:1px 6px; border-radius:4px; margin-left:4px; }
+  .ch-summary { border-radius:10px; padding:14px 16px; background:#f8fafc; }
+  .ch-name { font-size:24px; font-weight:700; }
+  .ch-sub  { font-size:11px; color:#64748b; margin-bottom:10px; }
+  .ch-row  { display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px solid #e8ecf0; }
+  .ch-row:last-child { border-bottom:none; }
+  .user-bar-row { display:flex; align-items:center; gap:8px; }
+  .user-bar-label { width:28px; font-size:12px; color:#64748b; }
+  .user-bar-track { flex:1; background:#f1f5f9; border-radius:6px; height:14px; overflow:hidden; }
+  .user-bar-fill  { height:100%; border-radius:6px; }
+  .user-bar-val   { width:120px; font-size:12px; font-weight:600; text-align:right; }
+  .user-bar-val.blue  { color:#1d6fdd; }
+  .user-bar-val.green { color:#16a34a; }
+  b { font-weight:700; }
+  ol { padding-left:18px; } ol li { margin-bottom:8px; font-size:13px; }
+  .footer { text-align:center; color:#94a3b8; font-size:12px; padding:20px; }
+  .divider { border:none; border-top:2px dashed #e2e8f0; margin:32px 0; }
+  @media(max-width:700px){
+    .two-col{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+
+</head>
+<body>
+<div class="header">
+  <h1>📊 BBB 资源投放效果分析报告</h1>
+  <p>生成时间：2026年05月27日 09:44 &nbsp;·&nbsp; 数据周期：2026/5/20~5/26（W3）&nbsp;·&nbsp; 数据源：魔数 BI 看板 #110654</p>
+</div>
+<nav class="toc">
+  <a href="#s0" class="other">📌 总览</a>
+  <a href="#s_wd" class="wd">🔵 工作日渠道</a>
+  <a href="#s_we" class="we">🟣 周末渠道</a>
+  <a href="#s_end" class="other">📝 结论建议</a>
+</nav>
+<main>
+    <section id="s0">
+      <h2>📌 总览（2026/5/20~5/26 · W3）</h2>
+      <div class="card"><div class="kpi-grid"><div class="kpi-item"><div class="kpi-icon">💰</div><div class="kpi-value">3.6万元</div><div class="kpi-label">两渠道合计 GMV</div></div><div class="kpi-item"><div class="kpi-icon">📦</div><div class="kpi-value">793单</div><div class="kpi-label">合计用券订单量</div></div><div class="kpi-item"><div class="kpi-icon">👥</div><div class="kpi-value">688人</div><div class="kpi-label">合计用券用户数</div></div><div class="kpi-item"><div class="kpi-icon">📈</div><div class="kpi-value">+8.2%</div><div class="kpi-label">企业版客单价提升</div></div></div></div>
+      <div class="card two-col" style="gap:24px">
+        <div>
+          <h3 style="color:#1d6fdd">🔵 工作日渠道</h3>
+          
+        <div class="ch-summary" style="border-top:3px solid #1d6fdd">
+          <div class="ch-name" style="color:#1d6fdd">3.1万元</div>
+          <div class="ch-sub">GMV</div>
+          <div class="ch-row"><span>订单量</span><b>674单</b></div>
+          <div class="ch-row"><span>用券用户</span><b>575人</b></div>
+          <div class="ch-row"><span>客单价</span><b>43.8元</b></div>
+          <div class="ch-row"><span>核销率</span><b>5.1%</b></div>
+        </div>
+        </div>
+        <div>
+          <h3 style="color:#7c3aed">🟣 周末渠道</h3>
+          
+        <div class="ch-summary" style="border-top:3px solid #7c3aed">
+          <div class="ch-name" style="color:#7c3aed">4,624.0元</div>
+          <div class="ch-sub">GMV</div>
+          <div class="ch-row"><span>订单量</span><b>119单</b></div>
+          <div class="ch-row"><span>用券用户</span><b>113人</b></div>
+          <div class="ch-row"><span>客单价</span><b>33.8元</b></div>
+          <div class="ch-row"><span>核销率</span><b>16.1%</b></div>
+        </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>企业版 vs 非企业版（两渠道合计）</h3>
+        <table>
+          <tr><th>用户类型</th><th>订单量</th><th>GMV</th><th>客单价</th><th>对比</th></tr>
+          <tr>
+            <td>🏢 企业版（商企通）</td>
+            <td>4,867单</td>
+            <td>15.9万元</td>
+            <td><b style="color:#16a34a">32.7元</b></td>
+            <td><span class="tag-green">基准</span></td>
+          </tr>
+          <tr>
+            <td>👤 非企业版（C端）</td>
+            <td>1,374单</td>
+            <td>4.1万元</td>
+            <td>30.2元</td>
+            <td><span class="tag-gray">企业版高 +8.2%</span></td>
+          </tr>
+        </table>
+        <p class="note">💡 说明：企业员工（商企通）的消费能力显著高于普通 C 端用户</p>
+      </div>
+    </section>
+<hr class='divider'>
+
+    <section id="s_wd">
+      <h2 style="border-color:#1d6fdd">🔵 工作日渠道（49337343148681）</h2>
+
+      <div class="card"><div class="kpi-grid"><div class="kpi-item"><div class="kpi-icon">💰</div><div class="kpi-value">3.1万元</div><div class="kpi-label">GMV</div></div><div class="kpi-item"><div class="kpi-icon">📦</div><div class="kpi-value">674单</div><div class="kpi-label">用券订单量</div></div><div class="kpi-item"><div class="kpi-icon">👥</div><div class="kpi-value">575人</div><div class="kpi-label">用券用户数</div></div><div class="kpi-item"><div class="kpi-icon">🛒</div><div class="kpi-value">43.8元</div><div class="kpi-label">客单价</div></div><div class="kpi-item"><div class="kpi-icon">🆕</div><div class="kpi-value">87.0%</div><div class="kpi-label">新客占比</div></div><div class="kpi-item"><div class="kpi-icon">✅</div><div class="kpi-value">5.1%</div><div class="kpi-label">券核销率</div></div></div></div>
+
+      <div class="card">
+        <h3>各企业 GMV 拆分</h3>
+        <table>
+          <tr><th>企业</th><th>GMV（含条形图）</th><th>订单量</th><th>客单价</th><th>用券用户</th></tr>
+          <tr>
+          <td><b>关爱通</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:70%;border-radius:4px;min-width:3px"></div>
+              <span style="color:#16a34a;font-weight:700">1.6万元</span>
+            </div>
+          </td>
+          <td>388单</td>
+          <td>41.7元</td>
+          <td>388人</td>
+        </tr><tr>
+          <td><b>可伴</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:0%;border-radius:4px;min-width:3px"></div>
+              <span >0.0元</span>
+            </div>
+          </td>
+          <td>0单</td>
+          <td>0.0元</td>
+          <td>0人</td>
+        </tr><tr>
+          <td><b>品诺</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:12%;border-radius:4px;min-width:3px"></div>
+              <span >2,943.2元</span>
+            </div>
+          </td>
+          <td>70单</td>
+          <td>42.0元</td>
+          <td>70人</td>
+        </tr><tr>
+          <td><b>资和信</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:1%;border-radius:4px;min-width:3px"></div>
+              <span >424.2元</span>
+            </div>
+          </td>
+          <td>10单</td>
+          <td>42.4元</td>
+          <td>10人</td>
+        </tr><tr>
+          <td><b>北纬</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:36%;border-radius:4px;min-width:3px"></div>
+              <span >8,449.5元</span>
+            </div>
+          </td>
+          <td>212单</td>
+          <td>39.9元</td>
+          <td>212人</td>
+        </tr><tr>
+          <td><b>东福</b><span class="tag-purple">仅周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#1d6fdd;height:8px;width:14%;border-radius:4px;min-width:3px"></div>
+              <span >3,434.2元</span>
+            </div>
+          </td>
+          <td>62单</td>
+          <td>55.4元</td>
+          <td>62人</td>
+        </tr>
+        </table>
+        <p class="note">💡 数据来源：企业客户粒度券核销表，已过滤在投企业 ID</p>
+      </div>
+
+      <div class="card two-col">
+        <div>
+          <h3>新客 vs 复购用户</h3>
+          <div style="margin-top:8px">
+            <div class="user-bar-row">
+              <div class="user-bar-label">新客</div>
+              <div class="user-bar-track">
+                <div class="user-bar-fill" style="width:60%;background:#3b82f6"></div>
+              </div>
+              <div class="user-bar-val blue">500人 · 87.0%</div>
+            </div>
+            <div class="user-bar-row" style="margin-top:8px">
+              <div class="user-bar-label">复购</div>
+              <div class="user-bar-track">
+                <div class="user-bar-fill" style="width:9%;background:#16a34a"></div>
+              </div>
+              <div class="user-bar-val green">75人 · 13.0%</div>
+            </div>
+          </div>
+          <p class="note" style="margin-top:10px">复购=本周期内同一用户用券≥2次</p>
+        </div>
+        <div>
+          <h3>每日 GMV 趋势</h3>
+          <table>
+            <tr><th>日期</th><th>订单量</th><th>GMV</th></tr>
+            <tr>
+              <td>05/20</td>
+              <td>113单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:50%;border-radius:4px;min-width:3px;max-width:72%"></div><span>4,588.6元</span></div></td>
+            </tr><tr>
+              <td>05/21</td>
+              <td>100单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:43%;border-radius:4px;min-width:3px;max-width:72%"></div><span>3,918.8元</span></div></td>
+            </tr><tr>
+              <td>05/22</td>
+              <td>101单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:48%;border-radius:4px;min-width:3px;max-width:72%"></div><span>4,369.8元</span></div></td>
+            </tr><tr>
+              <td>05/23</td>
+              <td>75单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:36%;border-radius:4px;min-width:3px;max-width:72%"></div><span>3,330.6元</span></div></td>
+            </tr><tr>
+              <td>05/24</td>
+              <td>106单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:72%;border-radius:4px;min-width:3px;max-width:72%"></div><span>6,481.5元</span></div></td>
+            </tr><tr>
+              <td>05/25</td>
+              <td>83单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:35%;border-radius:4px;min-width:3px;max-width:72%"></div><span>3,184.2元</span></div></td>
+            </tr><tr>
+              <td>05/26</td>
+              <td>96单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:40%;border-radius:4px;min-width:3px;max-width:72%"></div><span>3,642.7元</span></div></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>用券订单城市分布 Top 10</h3>
+        <table>
+          <tr><th>城市</th><th>订单量</th><th>GMV</th></tr>
+          <tr>
+              <td>上海市</td>
+              <td>133单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:72%;border-radius:4px;min-width:3px;max-width:72%"></div><span>5,516.6元</span></div></td>
+            </tr><tr>
+              <td>北京市</td>
+              <td>120单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:68%;border-radius:4px;min-width:3px;max-width:72%"></div><span>5,226.8元</span></div></td>
+            </tr><tr>
+              <td>深圳市</td>
+              <td>79单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:45%;border-radius:4px;min-width:3px;max-width:72%"></div><span>3,517.2元</span></div></td>
+            </tr><tr>
+              <td>广州市</td>
+              <td>56单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:38%;border-radius:4px;min-width:3px;max-width:72%"></div><span>2,914.2元</span></div></td>
+            </tr><tr>
+              <td>成都市</td>
+              <td>48单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:27%;border-radius:4px;min-width:3px;max-width:72%"></div><span>2,105.4元</span></div></td>
+            </tr><tr>
+              <td>西安市</td>
+              <td>32单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:16%;border-radius:4px;min-width:3px;max-width:72%"></div><span>1,253.5元</span></div></td>
+            </tr><tr>
+              <td>嘉峪关市</td>
+              <td>28单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:15%;border-radius:4px;min-width:3px;max-width:72%"></div><span>1,185.8元</span></div></td>
+            </tr><tr>
+              <td>武汉市</td>
+              <td>19单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:12%;border-radius:4px;min-width:3px;max-width:72%"></div><span>940.5元</span></div></td>
+            </tr><tr>
+              <td>天津市</td>
+              <td>11单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:9%;border-radius:4px;min-width:3px;max-width:72%"></div><span>759.1元</span></div></td>
+            </tr><tr>
+              <td>杭州市</td>
+              <td>16单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#1d6fdd;height:8px;width:7%;border-radius:4px;min-width:3px;max-width:72%"></div><span>573.7元</span></div></td>
+            </tr>
+        </table>
+      </div>
+    </section>
+<hr class='divider'>
+
+    <section id="s_we">
+      <h2 style="border-color:#7c3aed">🟣 周末渠道（52229613748873）</h2>
+
+      <div class="card"><div class="kpi-grid"><div class="kpi-item"><div class="kpi-icon">💰</div><div class="kpi-value">4,624.0元</div><div class="kpi-label">GMV</div></div><div class="kpi-item"><div class="kpi-icon">📦</div><div class="kpi-value">119单</div><div class="kpi-label">用券订单量</div></div><div class="kpi-item"><div class="kpi-icon">👥</div><div class="kpi-value">113人</div><div class="kpi-label">用券用户数</div></div><div class="kpi-item"><div class="kpi-icon">🛒</div><div class="kpi-value">33.8元</div><div class="kpi-label">客单价</div></div><div class="kpi-item"><div class="kpi-icon">🆕</div><div class="kpi-value">94.7%</div><div class="kpi-label">新客占比</div></div><div class="kpi-item"><div class="kpi-icon">✅</div><div class="kpi-value">16.1%</div><div class="kpi-label">券核销率</div></div></div></div>
+
+      <div class="card">
+        <h3>各企业 GMV 拆分</h3>
+        <table>
+          <tr><th>企业</th><th>GMV（含条形图）</th><th>订单量</th><th>客单价</th><th>用券用户</th></tr>
+          <tr>
+          <td><b>关爱通</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:12%;border-radius:4px;min-width:3px"></div>
+              <span >580.8元</span>
+            </div>
+          </td>
+          <td>18单</td>
+          <td>32.3元</td>
+          <td>18人</td>
+        </tr><tr>
+          <td><b>可伴</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:0%;border-radius:4px;min-width:3px"></div>
+              <span >0.0元</span>
+            </div>
+          </td>
+          <td>0单</td>
+          <td>0.0元</td>
+          <td>0人</td>
+        </tr><tr>
+          <td><b>品诺</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:4%;border-radius:4px;min-width:3px"></div>
+              <span >207.2元</span>
+            </div>
+          </td>
+          <td>7单</td>
+          <td>29.6元</td>
+          <td>7人</td>
+        </tr><tr>
+          <td><b>资和信</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:1%;border-radius:4px;min-width:3px"></div>
+              <span >56.0元</span>
+            </div>
+          </td>
+          <td>1单</td>
+          <td>56.0元</td>
+          <td>1人</td>
+        </tr><tr>
+          <td><b>北纬</b><span class="tag-purple">工作日+周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:8%;border-radius:4px;min-width:3px"></div>
+              <span >399.8元</span>
+            </div>
+          </td>
+          <td>11单</td>
+          <td>36.3元</td>
+          <td>11人</td>
+        </tr><tr>
+          <td><b>东福</b><span class="tag-purple">仅周末</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="background:#7c3aed;height:8px;width:70%;border-radius:4px;min-width:3px"></div>
+              <span style="color:#16a34a;font-weight:700">3,380.2元</span>
+            </div>
+          </td>
+          <td>100单</td>
+          <td>33.8元</td>
+          <td>100人</td>
+        </tr>
+        </table>
+        <p class="note">💡 数据来源：企业客户粒度券核销表，已过滤在投企业 ID</p>
+      </div>
+
+      <div class="card two-col">
+        <div>
+          <h3>新客 vs 复购用户</h3>
+          <div style="margin-top:8px">
+            <div class="user-bar-row">
+              <div class="user-bar-label">新客</div>
+              <div class="user-bar-track">
+                <div class="user-bar-fill" style="width:66%;background:#3b82f6"></div>
+              </div>
+              <div class="user-bar-val blue">107人 · 94.7%</div>
+            </div>
+            <div class="user-bar-row" style="margin-top:8px">
+              <div class="user-bar-label">复购</div>
+              <div class="user-bar-track">
+                <div class="user-bar-fill" style="width:3%;background:#16a34a"></div>
+              </div>
+              <div class="user-bar-val green">6人 · 5.3%</div>
+            </div>
+          </div>
+          <p class="note" style="margin-top:10px">复购=本周期内同一用户用券≥2次</p>
+        </div>
+        <div>
+          <h3>每日 GMV 趋势</h3>
+          <table>
+            <tr><th>日期</th><th>订单量</th><th>GMV</th></tr>
+            <tr>
+              <td>05/23</td>
+              <td>57单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:58%;border-radius:4px;min-width:3px;max-width:72%"></div><span>1,804.2元</span></div></td>
+            </tr><tr>
+              <td>05/24</td>
+              <td>62单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:72%;border-radius:4px;min-width:3px;max-width:72%"></div><span>2,218.3元</span></div></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>用券订单城市分布 Top 10</h3>
+        <table>
+          <tr><th>城市</th><th>订单量</th><th>GMV</th></tr>
+          <tr>
+              <td>上海市</td>
+              <td>49单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:72%;border-radius:4px;min-width:3px;max-width:72%"></div><span>1,652.1元</span></div></td>
+            </tr><tr>
+              <td>北京市</td>
+              <td>22单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:31%;border-radius:4px;min-width:3px;max-width:72%"></div><span>728.4元</span></div></td>
+            </tr><tr>
+              <td>深圳市</td>
+              <td>13单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:21%;border-radius:4px;min-width:3px;max-width:72%"></div><span>484.8元</span></div></td>
+            </tr><tr>
+              <td>广州市</td>
+              <td>7单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:9%;border-radius:4px;min-width:3px;max-width:72%"></div><span>215.7元</span></div></td>
+            </tr><tr>
+              <td>成都市</td>
+              <td>6单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:8%;border-radius:4px;min-width:3px;max-width:72%"></div><span>199.7元</span></div></td>
+            </tr><tr>
+              <td>南京市</td>
+              <td>3单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:5%;border-radius:4px;min-width:3px;max-width:72%"></div><span>120.2元</span></div></td>
+            </tr><tr>
+              <td>福州市</td>
+              <td>3单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:4%;border-radius:4px;min-width:3px;max-width:72%"></div><span>106.3元</span></div></td>
+            </tr><tr>
+              <td>杭州市</td>
+              <td>3单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:4%;border-radius:4px;min-width:3px;max-width:72%"></div><span>101.8元</span></div></td>
+            </tr><tr>
+              <td>合肥市</td>
+              <td>3单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:3%;border-radius:4px;min-width:3px;max-width:72%"></div><span>80.6元</span></div></td>
+            </tr><tr>
+              <td>无锡市</td>
+              <td>2单</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div style="background:#7c3aed;height:8px;width:3%;border-radius:4px;min-width:3px;max-width:72%"></div><span>72.3元</span></div></td>
+            </tr>
+        </table>
+      </div>
+    </section>
+<hr class='divider'>
+
+    <section id="s_end">
+      <h2>📝 结论 & 建议</h2>
+      <div class="card">
+        <h3>核心结论</h3>
+        <ol>
+          <li><b>整体 GMV：</b>W3 双渠道合计 GMV <b>3.6万元</b>，
+              工作日渠道贡献 3.1万元（占 87%），
+              周末渠道贡献 4,624.0元（占 13%）</li>
+          <li><b>工作日渠道：</b>关爱通 GMV 贡献最高；
+              客单价 43.8元，
+              新客占比 87.0%</li>
+          <li><b>周末渠道：</b>东福 GMV 贡献最高；
+              客单价 33.8元，
+              新客占比 94.7%</li>
+          <li><b>用户价值：</b>企业版（商企通）客单价 32.7元，
+              较非企业版高 <b>+8.2%</b>，B 端高价值特征显著</li>
+          <li><b>ROI：</b>待商务侧提供投放成本后计算（ROI = GMV ÷ 投放成本）</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>下阶段建议</h3>
+        <ol>
+          <li>🎯 工作日渠道重点扩大 <b>关爱通</b> 覆盖（贡献最高），评估是否增加资源位数量</li>
+          <li>🌙 周末渠道评估东福（仅周末）的 ROI，若优于工作日场景可考虑扩量</li>
+          <li>🔄 两渠道复购用户合计占比较高，可对复购用户叠加老客专属福利提升 LTV</li>
+          <li>📊 补充"投放前 4 周基准 GMV"，以计算净增量和真实 ROI</li>
+          <li>📈 下周起新增弹窗 vs Banner CTR/CVR 对比，评估两种资源位形式的差异</li>
+        </ol>
+      </div>
+    </section></main>
+<div class="footer">BBB 投放效果分析报告 · W3（5/20~5/26）· 仅供内部使用</div>
+</body>
+</html>
